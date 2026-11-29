@@ -21,6 +21,7 @@ bootstrap:
         brew bundle --file=Brewfile
         if {{ work }}; then brew bundle --file=Brewfile.work; fi
     fi
+    rustup default stable
     just steel-plugins
     just cargo-packages
 
