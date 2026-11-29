@@ -17,6 +17,61 @@
     ../../modules/server/ssh.nix
   ];
 
+  fileSystems = {
+    "/mnt/parity1" = {
+      device = "/dev/disk/by-label/parity1";
+      fsType = "ext4";
+      options = [ "nofail" ];
+    };
+      
+    "/mnt/data1" = {
+      device = "/dev/disk/by-label/data1";
+      fsType = "ext4";
+      options = [ "nofail" ];
+    };
+
+    "/mnt/data2" = {
+      device = "/dev/disk/by-label/data2";
+      fsType = "ext4";
+      options = [ "nofail" ];
+    };
+      
+    "/mnt/pool" = {
+      device = "/mnt/data*";
+      fsType = "fuse.mergerfs";
+      options = [
+        "allow_other"
+        "category.create=mfs"
+        "fsname=mergerfs"
+        "nofail"
+        "x-systemd.requires-mounts-for=/mnt/data1"
+        "x-systemd.requires-mounts-for=/mnt/data2"
+      ];
+    };
+  };
+
+  services.snapraid = {
+    enable = true;
+    parityFiles = [ "/mnt/parity1/snapraid.parity" ];
+    contentFiles = [
+      "/var/snapraid.content"
+      "/mnt/data1/.snapraid.content"
+      "/mnt/data2/.snapraid.content"
+    ];
+    dataDisks = {
+      # The order is relevant for parity, do not change it
+      d01 = "/mnt/data1/";
+      d02 = "/mnt/data2/";
+    };
+    sync.interval = "03:00";
+    scrub.interval = "weekly";
+    exclude = [
+      "*.tmp"
+      "/tmp/"
+      "/lost+found/"
+    ];
+  };
+
   # legacy bios only, no uefi. grub goes in the mbr of the os drive (1tb wd green)
   boot.loader.grub = {
     enable = true;
@@ -43,6 +98,7 @@
     hdparm
     lshw
     parted
+    mergerfs
     pciutils
     smartmontools
     usbutils
