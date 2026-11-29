@@ -32,7 +32,6 @@ keep it to an import list plus host-specific values:
     ../../modules/base/boot-grub.nix
     ../../modules/base/unfree.nix
     ../../modules/base/packages.nix
-    ../../modules/base/dev-toolchain.nix
     ../../modules/base/fish.nix
     ../../modules/base/swap.nix
     ../../modules/base/atuin.nix

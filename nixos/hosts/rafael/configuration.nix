@@ -4,7 +4,6 @@
 
     ../../modules/base/atuin.nix
     ../../modules/base/boot-grub.nix
-    ../../modules/base/dev-toolchain.nix
     ../../modules/base/fish.nix
     ../../modules/base/nix-maintenance.nix
     ../../modules/base/notes-sync.nix
