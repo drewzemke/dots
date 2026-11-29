@@ -42,6 +42,7 @@
   environment.systemPackages = with pkgs; [
     hdparm
     lshw
+    parted
     pciutils
     smartmontools
     usbutils
