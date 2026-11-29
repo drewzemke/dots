@@ -344,6 +344,8 @@ pane_frame_style "none"
 
 support_kitty_graphics_protocol true
  
+nested_session_handling "descend"
+
 stacked_pane_list false
  
 show_startup_tips false
