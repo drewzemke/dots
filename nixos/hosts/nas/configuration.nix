@@ -5,6 +5,7 @@
   imports = [
     ./hardware.nix
 
+    ../../modules/base/dev-toolchain.nix
     ../../modules/base/fish.nix
     ../../modules/base/nix-maintenance.nix
     ../../modules/base/packages.nix
