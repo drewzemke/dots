@@ -14,7 +14,6 @@
     ../../modules/base/user-drew.nix
 
     ../../modules/server/avahi.nix
-    ../../modules/server/docker-compose-services.nix
     ../../modules/server/docker.nix
     ../../modules/server/fail2ban.nix
     ../../modules/server/k3s.nix
