@@ -28,6 +28,7 @@ raycast = "~/.config/raycast/script-commands"
 # linux only
 [linux.files]
 hypr = "~/.config/hypr"
+"hypr/background.jpg" = { target = "~/.config/hypr/background.jpg", type = "symbolic" } # silences an annoying warning
 waybar = "~/.config/waybar"
 wofi = "~/.config/wofi"
 
