@@ -21,6 +21,20 @@
     ../../modules/server/ssh.nix
   ];
 
+  boot.supportedFilesystems = [ "nfs" ];
+
+  fileSystems = {
+    "/mnt/nas" = {
+      device = "192.168.1.103:/mnt/pool";
+      fsType = "nfs4";
+      options = [
+        "x-system.automount=noauto" # mount on first connection
+        "x-system.idle-timeout=600" # unmount after 10 mins
+        "_netdev"
+      ];
+    };
+  };
+
   networking = {
     hostName = "rafael";
     interfaces.eno1 = {
