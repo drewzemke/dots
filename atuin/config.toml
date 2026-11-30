@@ -234,6 +234,3 @@ autostart = true
 
 [threads]
 capture = true
-
-[ai]
-enabled = false # bug: `atuin ai inline --hook` busyloops
