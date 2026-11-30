@@ -190,11 +190,14 @@
       "effortLevel": "low"
     }
   },
+  "promptSuggestionEnabled": false,
+  "askUserQuestionTimeout": "never",
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "timeFormat": "24-hour",
   "skipDangerousModePermissionPrompt": true,
   "theme": "custom:drewcula",
+  "editorMode": "normal",
   "idleCompaction": false,
   "fileCheckpointingEnabled": false,
   "skipAutoPermissionPrompt": true,
