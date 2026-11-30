@@ -43,6 +43,9 @@
         "allow_other"
         "category.create=mfs"
         "fsname=mergerfs"
+        "inodecalc=path-hash"
+        "lazy-umount-mountpoint=false"
+        "never-forget-nodes=true"
         "nofail"
         "x-systemd.requires-mounts-for=/mnt/data1"
         "x-systemd.requires-mounts-for=/mnt/data2"
@@ -72,6 +75,29 @@
     ];
   };
 
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /mnt/pool 192.168.1.101(rw,sync,no_subtree_check,all_squash,anonuid=2000,anongid=2000,fsid=ae22afcd-71c1-4d72-aa3e-137f3f4e9b92)
+    '';
+  };
+
+  users.users.nfsdata = {
+    isSystemUser = true;
+    uid = 2000;
+    group = "nfsdata";
+    description = "NFS Data Owner";
+  };
+
+  users.groups.nfsdata = {
+    gid = 2000;
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /mnt/pool/archive 0755 nfsdata nfsdata -"
+    "d /mnt/pool/k8s 0755 nfsdata nfsdata -"
+  ];
+
   # legacy bios only, no uefi. grub goes in the mbr of the os drive (1tb wd green)
   boot.loader.grub = {
     enable = true;
@@ -84,7 +110,7 @@
     # dhcp; reserve its address on the router
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 22 ];
+      allowedTCPPorts = [ 22 2049 ];
     };
   };
 
