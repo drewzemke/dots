@@ -20,10 +20,12 @@ if [ -f "$PID_FILE" ]; then
 fi
 
 echo $$ > "$PID_FILE"
-trap 'rm -f "$PID_FILE"; exit' INT TERM
+# only remove the pid file if it's still ours (a newer loop may have replaced it)
+trap '[ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$PID_FILE"; exit' INT TERM
 
 i=0
-while true; do
+# exit once another loop has claimed the pid file
+while [ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ]; do
   "$MEDIA_SCRIPT" fetch 2>/dev/null
   # disabled while trying out the gh-notifs army daemon
   # if [ $((i % 6)) -eq 0 ]; then
