@@ -3,3 +3,6 @@ cask "font-hack-nerd-font"
 cask "gitify"
 cask "raycast"
 cask "wezterm"
+
+tap "ungive/media-control"
+brew "media-control"

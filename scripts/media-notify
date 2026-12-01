@@ -1,37 +1,33 @@
 #!/usr/bin/env nu
 # now playing for zjstatus corner
 #
-# uses media.swift to query macOS MediaRemote, caches to avoid slow polls
+# streams changes from media-control (brew), no polling
 
 const STATE_FILE = "/tmp/now-playing.nuon"
 
-def media-script [] { $"($env.HOME)/dots/macos/scripts/media.swift" }
-
-# fetch now playing state and update cache
-def "main fetch" [] {
-  let raw = try {
-    ^(media-script) state | str trim
-  } catch {
-    "idle"
-  }
-
-  let state = if $raw == "idle" {
-    { playing: false, title: "", artist: "" }
-  } else {
-    let parts = $raw | split row "\t"
-    {
-      playing: ($parts.0 == "true")
-      title: ($parts | get 1? | default "")
-      artist: ($parts | get 2? | default "")
-    }
-  }
-
+def write-state [payload: any] {
+  let p = $payload | default {}
   {
     fetched_at: (date now | format date "%+")
-    ...$state
+    playing: ($p.playing? | default false)
+    title: ($p.title? | default "")
+    artist: ($p.artist? | default "")
   } | save --force $STATE_FILE
-
   ^($env.FILE_PWD | path join corner-update)
+}
+
+# fetch now playing state once and update cache
+def "main fetch" [] {
+  let payload = try { ^media-control get | from json } catch { null }
+  write-state $payload
+}
+
+# update cache on every now playing change, until killed
+def "main stream" [] {
+  ^media-control stream --no-diff
+    | lines
+    | each { |line| write-state (try { $line | from json | get payload } catch { null }) }
+    | ignore
 }
 
 # clear now playing state

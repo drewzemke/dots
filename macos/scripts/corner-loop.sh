@@ -20,20 +20,27 @@ if [ -f "$PID_FILE" ]; then
 fi
 
 echo $$ > "$PID_FILE"
-# only remove the pid file if it's still ours (a newer loop may have replaced it)
-trap '[ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$PID_FILE"; exit' INT TERM
+
+"$MEDIA_SCRIPT" stream >/dev/null 2>&1 &
+MEDIA_PID=$!
+
+cleanup() {
+  pkill -P "$MEDIA_PID" 2>/dev/null
+  kill "$MEDIA_PID" 2>/dev/null
+  # only remove the pid file if it's still ours (a newer loop may have replaced it)
+  [ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$PID_FILE"
+}
+trap 'cleanup; exit' INT TERM
 
 i=0
 # exit once another loop has claimed the pid file
 while [ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ]; do
-  "$MEDIA_SCRIPT" fetch 2>/dev/null
   # disabled while trying out the gh-notifs army daemon
-  # if [ $((i % 6)) -eq 0 ]; then
+  # if [ $((i % 2)) -eq 0 ]; then
   #   "$GH_SCRIPT" fetch 2>/dev/null
   # fi
-  if [ $((i % 3)) -eq 0 ]; then
-    "$ARMY_SCRIPT" fetch 2>/dev/null
-  fi
+  "$ARMY_SCRIPT" fetch 2>/dev/null
   i=$((i + 1))
-  sleep 5
+  sleep 15
 done
+cleanup

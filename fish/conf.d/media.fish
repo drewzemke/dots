@@ -1,6 +1,6 @@
 status is-interactive; or return
 
-abbr -a nps '~/dots/macos/scripts/media.swift toggle'
-abbr -a npn '~/dots/macos/scripts/media.swift next'
-abbr -a npp '~/dots/macos/scripts/media.swift prev'
-abbr -a npw '~/dots/macos/scripts/media.swift get'
+abbr -a nps 'media-control toggle-play-pause'
+abbr -a npn 'media-control next-track'
+abbr -a npp 'media-control previous-track'
+abbr -a npw 'media-control get -h'
