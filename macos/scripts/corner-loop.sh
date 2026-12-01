@@ -21,8 +21,11 @@ fi
 
 echo $$ > "$PID_FILE"
 
-"$MEDIA_SCRIPT" stream >/dev/null 2>&1 &
-MEDIA_PID=$!
+start_media() {
+  "$MEDIA_SCRIPT" stream >/dev/null 2>&1 &
+  MEDIA_PID=$!
+}
+start_media
 
 cleanup() {
   pkill -P "$MEDIA_PID" 2>/dev/null
@@ -39,6 +42,7 @@ while [ "$(cat "$PID_FILE" 2>/dev/null)" = "$$" ]; do
   # if [ $((i % 2)) -eq 0 ]; then
   #   "$GH_SCRIPT" fetch 2>/dev/null
   # fi
+  kill -0 "$MEDIA_PID" 2>/dev/null || start_media
   "$ARMY_SCRIPT" fetch 2>/dev/null
   i=$((i + 1))
   sleep 15
