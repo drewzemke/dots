@@ -1,8 +1,3 @@
-#| --------------------------------------------------------------------------
-                           DREW'S KANATA CONFIG
-  (note! this make sure you're editing the version of this file in '.dots'!)
-  -------------------------------------------------------------------------- |#
-
 (defcfg
   #|
   This configuration will process all keys pressed inside of kanata, even if
@@ -46,7 +41,7 @@
   tab  q    w    e    r    t    y    u    i    o    p    bspc XX    XX
   @nve @hrA @hrS @hrD @hrF g    h    @hrJ @hrK @hrL @hr; '    ret
   @min z    x    c    v    b    n    m    ,    .    /    @eq
-  lctl @acc @lsf           spc                 @rsf rmet lctl
+  lctl @acc @lsf           spc                 @rsf @med lctl
 )
 
 ;; layer with homerow mods disabled for gaming
@@ -102,6 +97,17 @@
   _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _              _                   _    _    _
 )
+
+;; meep
+(deflayer media
+  _    _    _    _    _    _    _    _      _    _    _    _    _    _
+  _    _    _    _    _    _    _    brdown brup _    _    _    _    _
+  _    _    _    _    _    _    prev vold   volu next _    _    pp
+  _    _    _    _    _    _    _    _      _    _    _    _
+  _    _    _              pp                    _    _    _
+)
+
+(defalias med (layer-toggle media))
 
 ;; diacritics, held on lalt. mnemonic positions except ü, which sits on y
 ;; because u is taken by ú. output chords (A-e) to drive the macOS US Extended
