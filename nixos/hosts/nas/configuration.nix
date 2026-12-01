@@ -72,6 +72,7 @@
       "*.tmp"
       "/tmp/"
       "/lost+found/"
+      "/k8s/frigate/frigate-media/recordings"
     ];
   };
 
