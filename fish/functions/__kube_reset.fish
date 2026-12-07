@@ -1,6 +1,6 @@
 function __kube_reset
     set -q __kube_base; or return 0
-    rm -f (path resolve $TMPDIR/kube)/$fish_pid.yaml
+    rm -f (__kube_file)
     if test -n "$__kube_base"
         set -gx KUBECONFIG $__kube_base
     else

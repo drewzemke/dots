@@ -17,9 +17,9 @@ function __kube_write
     set -l ns $__kube_ns
     test -n "$ns"; or set ns $fields[3]
 
-    set -l dir (path resolve $TMPDIR/kube)
+    set -l file (__kube_file)
+    set -l dir (path dirname $file)
     mkdir -p $dir; and chmod 700 $dir
-    set -l file $dir/$fish_pid.yaml
     printf '%s\n' \
         'apiVersion: v1' \
         'kind: Config' \
