@@ -39,11 +39,17 @@ printf '[[language]]\nname = "markdown"\nlanguage-servers = []\n' > "$dir/.helix
 # return immediately
 rm -f "$marker"
 
+# --near-current-pane puts it in the tab claude runs in, not the focused one.
 # new-pane prints the new pane's id as "terminal_<n>"; list-panes reports the
 # bare number. "$1"/"$2" inside sh -c keeps paths with spaces intact
-pane=$(zellij action new-pane --floating --close-on-exit --name collab --cwd "$dir" \
+pane=$(zellij action new-pane --floating --near-current-pane --close-on-exit --name collab --cwd "$dir" \
   -- sh -c 'hx "$1"; touch "$2"' sh "$file" "$marker")
 pane_id=${pane#terminal_}
+
+# a pane opened in a background tab starts hidden, so unhide floating panes there
+tab_id=$(zellij action list-panes --json |
+  jq -e --argjson id "$pane_id" '.[] | select(.id == $id and (.is_plugin | not)) | .tab_id')
+zellij action show-floating-panes --tab-id "$tab_id" || true
 
 # plugin panes have their own id space, so a plugin could share our number
 pane_alive() {
