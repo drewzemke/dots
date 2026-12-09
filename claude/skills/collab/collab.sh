@@ -46,18 +46,18 @@ pane=$(zellij action new-pane --floating --near-current-pane --close-on-exit --n
   -- sh -c 'hx "$1"; touch "$2"' sh "$file" "$marker")
 pane_id=${pane#terminal_}
 
-# a pane opened in a background tab starts hidden, so unhide floating panes there
-tab_id=$(zellij action list-panes --json |
-  jq -e --argjson id "$pane_id" '.[] | select(.id == $id and (.is_plugin | not)) | .tab_id')
-zellij action show-floating-panes --tab-id "$tab_id" || true
-
 # plugin panes have their own id space, so a plugin could share our number
-pane_alive() {
+pane_query() {
   zellij action list-panes --json |
-    jq -e --argjson id "$pane_id" '.[] | select(.id == $id and (.is_plugin | not))' >/dev/null
+    jq -e --argjson id "$pane_id" ".[] | select(.id == \$id and (.is_plugin | not)) | $1"
 }
 
-until [ -e "$marker" ] || ! pane_alive; do
+# a pane opened in a background tab starts hidden, so unhide floating panes
+# there. best effort: a failed lookup mustn't abort and orphan the pane
+tab_id=$(pane_query .tab_id) &&
+  zellij action show-floating-panes --tab-id "$tab_id" || true
+
+until [ -e "$marker" ] || ! pane_query . >/dev/null; do
   sleep 1
 done
 
