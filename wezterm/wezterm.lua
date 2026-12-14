@@ -78,6 +78,11 @@ config.keys = {
     action = act.PasteFrom 'Clipboard'
   },
   {
+    key = 's',
+    mods = 'CMD|SHIFT',
+    action = act.QuickSelect
+  },
+  {
     key = '-',
     mods = 'CMD',
     action = act.DecreaseFontSize
