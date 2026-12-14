@@ -11,6 +11,7 @@ sync:
 # bump flake inputs, then sync
 update: && sync
     nix flake update
+    {{ if os() == "macos" { "brew update && brew upgrade" } else { "" } }}
 
 # first-time setup after bootstrap.sh has installed nix and the profile
 bootstrap:
