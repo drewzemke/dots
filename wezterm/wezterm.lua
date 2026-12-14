@@ -21,6 +21,9 @@ end
 -- first things first:
 config.color_scheme = 'Dracula (Official)'
 
+-- builtin symbols first (sized right), hack for glyphs newer than wezterm bundles
+config.font = wezterm.font_with_fallback({ 'JetBrains Mono', 'Symbols Nerd Font Mono', 'Hack Nerd Font' })
+
 -- set font size and tracking
 -- {{#if dotter.packages.mac}}
 config.font_size = 14.0
