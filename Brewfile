@@ -2,6 +2,7 @@
 cask "font-hack-nerd-font"
 cask "gitify"
 cask "raycast"
+cask "ghostty"
 cask "wezterm@nightly"
 
 tap "ungive/media-control"
