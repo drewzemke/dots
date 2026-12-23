@@ -20,10 +20,10 @@ background-blur = true
 confirm-close-surface = false
 cursor-style-blink = false
 
-# dim text is much dimmer than wezterm by default
+# dim text is too dim
 faint-opacity = 0.7
 
-# start from scratch like wezterm's disable_default_key_bindings
+# start from scratch
 keybind = clear
 
 # zellij pane movement rebindings
@@ -40,6 +40,7 @@ keybind = cmd+ctrl+alt+m=toggle_fullscreen
 keybind = shift+enter=text:\x1b\r
 
 # cursor shaders from sahaj-b/cursor-shaders and KroneCorylus/ghostty-shader-playground
+
 # pick one trail, stack pulses freely
 # custom-shader = shaders/cursor_warp.glsl
 # custom-shader = shaders/cursor_sweep.glsl
@@ -52,5 +53,6 @@ custom-shader = shaders/ripple_cursor.glsl
 # custom-shader = shaders/sonic_boom_cursor.glsl
 # custom-shader = shaders/rectangle_boom_cursor.glsl
 # custom-shader = shaders/ripple_rectangle_cursor.glsl
+
 # keeps pulses from freezing on unfocus
 custom-shader-animation = always
