@@ -38,3 +38,19 @@ keybind = cmd+minus=decrease_font_size:1
 keybind = cmd+equal=increase_font_size:1
 keybind = cmd+ctrl+alt+m=toggle_fullscreen
 keybind = shift+enter=text:\x1b\r
+
+# cursor shaders from sahaj-b/cursor-shaders and KroneCorylus/ghostty-shader-playground
+# pick one trail, stack pulses freely
+# custom-shader = shaders/cursor_warp.glsl
+# custom-shader = shaders/cursor_sweep.glsl
+# custom-shader = shaders/cursor_tail.glsl
+# custom-shader = shaders/cursor_smear.glsl
+custom-shader = shaders/cursor_smear_fade.glsl
+# custom-shader = shaders/cursor_smear_gradient.glsl
+# custom-shader = shaders/cursor_smear_rainbow.glsl
+custom-shader = shaders/ripple_cursor.glsl
+# custom-shader = shaders/sonic_boom_cursor.glsl
+# custom-shader = shaders/rectangle_boom_cursor.glsl
+# custom-shader = shaders/ripple_rectangle_cursor.glsl
+# keeps pulses from freezing on unfocus
+custom-shader-animation = always
