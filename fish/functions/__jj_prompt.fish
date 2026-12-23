@@ -19,18 +19,22 @@ function __jj_prompt
     set -l symbols
     set -l changed (string replace -rf '^w' '' -- $tags)
     if test "$changed" -gt 0
-        set -a symbols (set_color yellow)"󱗜 $changed"
+        set -a symbols (__jj_prompt_badge yellow \U000F0765 $changed)
     else
-        set -a symbols (set_color green)󱗜
+        set -a symbols (__jj_prompt_badge green \U000F0765)
     end
 
     set -l n (count (string match f -- $tags))
-    test $n -gt 0; and set -a symbols (set_color cyan)"󰩳 $n"
+    test $n -gt 0; and set -a symbols (__jj_prompt_badge cyan \U000F04CF $n)
     set n (count (string match o -- $tags))
-    test $n -gt 0; and set -a symbols (set_color magenta)"󰛃 $n"
+    test $n -gt 0; and set -a symbols (__jj_prompt_badge magenta \U000F0CE1 $n)
     set n (count (string match i -- $tags))
-    test $n -gt 0; and set -a symbols (set_color magenta)"󰛀 $n"
+    test $n -gt 0; and set -a symbols (__jj_prompt_badge magenta \U000F0CDB $n)
 
-    # the space must come before the color reset or wezterm squeezes the wide icons
-    echo -n (string join ' ' $symbols)' '(set_color normal)
+    echo -n (string join ' ' $symbols)
+end
+
+# glyph and count in one color, spaced so the glyph renders full size
+function __jj_prompt_badge -a color glyph count
+    echo -n (set_color $color)(string join " " -- $glyph $count)(set_color normal)
 end
