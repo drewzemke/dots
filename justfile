@@ -30,7 +30,7 @@ bootstrap:
 rebuild:
     nixos-rebuild switch --flake . --sudo
 
-steel_plugins := "https://github.com/drewzemke/helix-file-watcher"
+steel_plugins := "https://github.com/drewzemke/helix-file-watcher https://github.com/Xerxes-2/fake-warp.hx"
 
 # install steel plugins with forge, then check their steel matches steelix's
 steel-plugins:

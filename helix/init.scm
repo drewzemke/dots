@@ -10,3 +10,7 @@
 ;; file watcher
 (require "helix-file-watcher/file-watcher.scm")
 (spawn-watcher 1000)
+
+;; fake warp
+(require "fake-warp/fake-warp.scm")
+(install-fake-warp!)
