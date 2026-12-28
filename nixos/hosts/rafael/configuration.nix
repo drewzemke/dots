@@ -19,6 +19,7 @@
     ../../modules/server/k3s.nix
     ../../modules/server/nix-ld.nix
     ../../modules/server/ssh.nix
+    ../../modules/server/virtualbox.nix
   ];
 
   boot.supportedFilesystems = [ "nfs" ];
