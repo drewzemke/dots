@@ -7,6 +7,7 @@ const ICONS = {
   done: "✅"
   error: "❌"
   server: "🌐"
+  bell: "🔔"
 }
 
 def get-pane [] {
@@ -49,6 +50,65 @@ def main [ops: string] {
 
   if $name != $pane.tab_name {
     zellij action rename-tab --tab-id $pane.tab_id $name
+  }
+}
+
+def bell-dir [] {
+  $env.HOME | path join .cache tab-bells $env.ZELLIJ_SESSION_NAME
+}
+
+def ghostty-focused [] {
+  if (which lsappinfo | is-empty) { return true }
+  ^lsappinfo info -only bundleid (^lsappinfo front) | str contains "com.mitchellh.ghostty"
+}
+
+def pane-visible [] {
+  let pane = zellij action list-panes --all --json
+    | from json
+    | where not is_plugin and id == ($env.ZELLIJ_PANE_ID | into int)
+    | first
+  let tab = zellij action list-tabs --json | from json | where tab_id == $pane.tab_id | first
+
+  if not $tab.active or $pane.is_suppressed { return false }
+  if $pane.is_floating { return $tab.are_floating_panes_visible }
+  if $tab.is_fullscreen_active and not $pane.is_fullscreen { return false }
+  # collapsed panes in a stack are one row tall
+  $pane.pane_rows > 1
+}
+
+# ring the bell for a pane that fish armed, unless its prompt is in view
+def "main bell" [] {
+  let file = bell-dir | path join $env.ZELLIJ_PANE_ID
+  if (pane-visible) and (ghostty-focused) {
+    rm -f $"($file).armed"
+    return
+  }
+  # fails if a keypress already disarmed it
+  if (^mv $"($file).armed" $"($file).bell" | complete).exit_code == 0 {
+    main sync-bells
+  }
+}
+
+# make every tab's bell icon match the panes with pending bells
+def "main sync-bells" [] {
+  let icon = resolve bell
+  # repeat until nothing changes, in case another sync ran at the same time
+  for _ in 1..5 {
+    let panes = zellij action list-panes --tab --json | from json | where not is_plugin
+    let dir = bell-dir
+    let stale = $panes
+      | group-by {|pane| $pane.tab_id | into string }
+      | values
+      | each {|tab|
+          let name = $tab.0.tab_name
+          let ringing = $tab | any {|pane| $dir | path join $"($pane.id).bell" | path exists }
+          let bare = $name | str replace --all $icon ""
+          let want = if not $ringing { $bare } else if ($name | str contains $icon) { $name } else { $"($icon)($name)" }
+          { id: $tab.0.tab_id, name: $name, want: $want }
+        }
+      | where name != want
+    if ($stale | is-empty) { return }
+    for tab in $stale { zellij action rename-tab --tab-id $tab.id $tab.want }
   }
 }
 
