@@ -161,7 +161,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/dots/scripts/tab-mark \"clear\""
+            "command": "~/dots/scripts/tab-mark \"rm action, rm working, rm done, rm error\""
           },
           {
             "type": "command",
