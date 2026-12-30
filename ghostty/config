@@ -40,6 +40,10 @@ keybind = cmd+equal=increase_font_size:1
 keybind = cmd+ctrl+alt+m=toggle_fullscreen
 keybind = shift+enter=text:\x1b\r
 
+# kitty protocol hides the shifted symbol from helix, so send legacy A-> and A-<
+keybind = alt+shift+period=text:\x1b>
+keybind = alt+shift+comma=text:\x1b<
+
 # cursor shaders from sahaj-b/cursor-shaders and KroneCorylus/ghostty-shader-playground
 
 # pick one trail, stack pulses freely
