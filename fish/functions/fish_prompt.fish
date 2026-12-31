@@ -19,5 +19,8 @@ function fish_prompt
         echo -n (set_color white)'  '
     end
     echo -n (string join (set_color blue)/ $path)' '
+    if test -n "$SHELL_LABEL"
+        echo -n (set_color magenta)"$SHELL_LABEL"(set_color normal)' '
+    end
     echo -n (set_color red)❯(set_color yellow)❯(set_color green)❯(set_color normal)' '
 end
